@@ -21,7 +21,7 @@
 
     nix-cachyos-kernel = {
       url = "github:xddxdd/nix-cachyos-kernel";
-      inputs.nixpkgs.follows = "nixpkgs";
+      #inputs.nixpkgs.follows = "nixpkgs";
     };
 
     noctalia = {
@@ -31,7 +31,7 @@
 
     mark-shot = {
       url = "github:jswysnemc/mark-shot";
-      inputs.nixpkgs.follows = "nixpkgs";
+      #inputs.nixpkgs.follows = "nixpkgs";
     };
 
     stylix = {

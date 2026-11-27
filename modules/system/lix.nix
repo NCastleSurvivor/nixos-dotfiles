@@ -7,10 +7,26 @@
   # ============================================================
   # Lix 包管理器（替代 Nix）
   # ============================================================
+  nixpkgs.overlays = [
+    (final: prev: {
+      inherit (prev.lixPackageSets.latest)
+        nixpkgs-review
+        nix-eval-jobs
+        nix-fast-build
+        colmena;
+    })
+  ];
   nix = {
-    package = pkgs.lix;
+    package = pkgs.lixPackageSets.latest.lix;
 
     settings = {
+        http-connections = 128;
+        max-substitution-jobs = 64;
+        http2 = true;
+        http3 = true;
+        max-connect-timeout = 60;
+        download-attempts = 8;
+        stalled-download-timeout = 30;
       experimental-features = [
         "nix-command"
         "flakes"
@@ -18,7 +34,7 @@
 
       # 保持沙箱开启；relaxed 会削弱构建隔离，不建议作为默认。
       sandbox = true;
-      auto-optimise-store = true;
+      auto-optimise-store = false;
       builders-use-substitutes = true;
       max-jobs = "auto";
 
@@ -30,15 +46,15 @@
       # 国内二进制缓存镜像（substituters）
       # ============================================================
       extra-substituters = [
-        "git+https://mirror.sjtu.edu.cn/nix-channels/store"
-        "git+https://mirrors.nju.edu.cn/nix-channels/store"
-        "git+https://mirrors.ustc.edu.cn/nix-channels/store"
-        "https://attic.xuyh0120.win/lantian"
+        "https://mirror.sjtu.edu.cn/nix-channels/store"
+        "https://mirrors.nju.edu.cn/nix-channels/store"
+        "https://mirrors.ustc.edu.cn/nix-channels/store"
+        "https://cache.lantian.pub/lantian"
         "https://cache.nixos.org/"
       ];
 
       extra-trusted-public-keys = [
-        "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
+        "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
       ];
     };
