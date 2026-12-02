@@ -4,7 +4,7 @@
   # doas 是 OpenBSD 的特权提升工具，配置更简洁、攻击面更小
   security = {
     sudo.enable = false;
-    pam.services.swaylock = { };
+    #pam.services.swaylock = { };
     doas = {
       enable = true;
       extraRules = [

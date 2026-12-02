@@ -20,7 +20,7 @@
     };
 
     nix-cachyos-kernel = {
-      url = "github:xddxdd/nix-cachyos-kernel";
+      url = "github:xddxdd/nix-cachyos-kernel/release";
       #inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -31,7 +31,7 @@
 
     mark-shot = {
       url = "github:jswysnemc/mark-shot";
-      #inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     stylix = {

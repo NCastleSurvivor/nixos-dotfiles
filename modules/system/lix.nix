@@ -22,7 +22,6 @@
     settings = {
         http-connections = 128;
         max-substitution-jobs = 64;
-        http2 = true;
         http3 = true;
         max-connect-timeout = 60;
         download-attempts = 8;
@@ -48,14 +47,15 @@
       extra-substituters = [
         "https://mirror.sjtu.edu.cn/nix-channels/store"
         "https://mirrors.nju.edu.cn/nix-channels/store"
-        "https://mirrors.ustc.edu.cn/nix-channels/store"
         "https://cache.lantian.pub/lantian"
         "https://cache.nixos.org/"
+        "https://nix-community.cachix.org/"
       ];
 
       extra-trusted-public-keys = [
         "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       ];
     };
 
