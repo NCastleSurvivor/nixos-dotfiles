@@ -11,7 +11,6 @@
     "unrar"
     "wpsoffice-cn"
   ];
-
   environment.systemPackages = with pkgs; [
     kitty
     yazi
@@ -30,6 +29,11 @@
     # HM 侧只负责生成配置，package 设为 null 避免重复安装。
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.mark-shot.packages.${pkgs.stdenv.hostPlatform.system}.default
+    (inputs.mark-shot.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+      buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.oniguruma ];
+    }))
+
+    splayer-next
 
     # nh 相关
     nix-output-monitor
