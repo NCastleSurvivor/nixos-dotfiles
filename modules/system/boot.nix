@@ -15,7 +15,7 @@
           timeout: 3
           graphics: auto
           verbose: no
-          default_entry: 3
+          default_entry: 2
 
           /Windows
             comment: Boot Windows from Second SSD
