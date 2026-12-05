@@ -68,10 +68,10 @@
     imagemagick # image.nvim 的 magick 后端
     nodejs
     python3
-    gapless
+    #gapless
 
     # WPS / lx-music 的 X11 兼容包装
-    go-musicfox
+    #go-musicfox
     wpsoffice-cn
 
     (pkgs.writeShellScriptBin "lx-music" ''

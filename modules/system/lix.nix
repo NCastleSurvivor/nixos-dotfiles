@@ -13,20 +13,21 @@
         nixpkgs-review
         nix-eval-jobs
         nix-fast-build
-        colmena;
+        colmena
+        ;
     })
   ];
   nix = {
     package = pkgs.lixPackageSets.latest.lix;
 
     settings = {
-        http-connections = 30;
-        connect-timeout = 60;
-        max-substitution-jobs = 64;
-        http3 = true;
-        max-connect-timeout = 120;
-        download-attempts = 8;
-        stalled-download-timeout = 30;
+      http-connections = 30;
+      connect-timeout = 60;
+      max-substitution-jobs = 64;
+      http3 = true;
+      max-connect-timeout = 120;
+      download-attempts = 8;
+      stalled-download-timeout = 30;
       experimental-features = [
         "nix-command"
         "flakes"
